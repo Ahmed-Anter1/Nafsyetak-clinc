@@ -58,7 +58,7 @@ const Blog = () => {
     const getCategoryName = (category) => {
         // Handle hyphenated keys like self-care -> self_care for i18n key compatibility
         const key = category.replace('-', '_');
-        return t(`blog_page.categories.${key}`);
+        return t(`blog_page.categories.${key}`, { defaultValue: category });
     };
 
     return (

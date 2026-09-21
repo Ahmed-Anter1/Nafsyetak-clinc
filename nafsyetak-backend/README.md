@@ -62,13 +62,13 @@ Backend REST API for Nafsyetak Mental Health Clinic built with Node.js, Express,
    JWT_EXPIRE=7d
 
    # Groq AI
-   GROQ_API_KEY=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
+   GROQ_API_KEY=your-groq-api-key
    GROQ_MODEL=llama-3.3-70b-versatile
    GROQ_API_URL=https://api.groq.com/openai/v1/chat/completions
 
    # Admin Account (change on first login!)
-   ADMIN_DEFAULT_EMAIL=admin@nafsyetak.com
-   ADMIN_DEFAULT_PASSWORD=ChangeThisPassword123!
+   ADMIN_DEFAULT_EMAIL=your-private-admin-email
+   ADMIN_DEFAULT_PASSWORD=use-a-strong-unique-password
 
    # Frontend
    FRONTEND_URL=http://localhost:3000
@@ -146,12 +146,11 @@ The API will be available at `http://localhost:5000`
 - `PATCH /api/admin/settings` - Update settings (Admin)
 - `PATCH /api/admin/password` - Change admin password (Admin)
 
-## Default Admin Credentials
+## Admin Setup
 
-**⚠️ Important**: Change these credentials immediately after first login!
-
-- **Email**: admin@nafsyetak.com
-- **Password**: ChangeThisPassword123! (or your custom password from .env)
+The initial admin account is seeded only when both admin environment variables
+are configured. Keep those values in the hosting provider's secret store and
+never commit them to source control.
 
 ## Project Structure
 

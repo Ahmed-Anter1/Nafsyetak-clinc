@@ -342,6 +342,7 @@
             "depression": "Depression",
             "anxiety": "Anxiety",
             "relationships": "Relationships",
+            "mental_health": "Mental Health",
             "self_care": "Self Care",
             "therapy": "Therapy",
             "جديد": "New",
@@ -355,8 +356,8 @@
         "read_more": "Read More"
     },
     "faq_page": {
-        "title": "FAQ & AI Assistant",
-        "subtitle": "Get answers to your questions and use our AI tools",
+        "title": "Frequently Asked Questions",
+        "subtitle": "Get clear answers to common questions about our services",
         "tabs": {
             "faq": "FAQ",
             "chat": "Smart Chat",

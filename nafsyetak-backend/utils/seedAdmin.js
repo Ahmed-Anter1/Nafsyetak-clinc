@@ -10,21 +10,22 @@ async function seedAdmin() {
         const adminExists = await User.findOne({ role: 'admin' });
 
         if (!adminExists) {
-            const adminEmail = process.env.ADMIN_DEFAULT_EMAIL || 'admin@nafsyetak.com';
-            const adminPassword = process.env.ADMIN_DEFAULT_PASSWORD || 'Admin123!';
+            const adminEmail = process.env.ADMIN_DEFAULT_EMAIL;
+            const adminPassword = process.env.ADMIN_DEFAULT_PASSWORD;
 
-            await User.create({
-                name: 'Admin',
-                email: adminEmail,
-                password: adminPassword,
-                role: 'admin',
-                isActive: true
-            });
+            if (!adminEmail || !adminPassword) {
+                console.warn('Admin seed skipped: ADMIN_DEFAULT_EMAIL and ADMIN_DEFAULT_PASSWORD are required.');
+            } else {
+                await User.create({
+                    name: 'Admin',
+                    email: adminEmail,
+                    password: adminPassword,
+                    role: 'admin',
+                    isActive: true
+                });
 
-            console.log('✅ Admin account created');
-            console.log(`   Email: ${adminEmail}`);
-            console.log(`   Password: ${adminPassword}`);
-            console.log('   ⚠️  IMPORTANT: Please change the admin password immediately!');
+                console.log('Admin account created from environment variables.');
+            }
         }
 
         // Initialize clinic settings
