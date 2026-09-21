@@ -1,0 +1,17 @@
+const express = require('express');
+const router = express.Router();
+const authController = require('../controllers/authController');
+const { protect } = require('../middleware/auth');
+const { validate } = require('../middleware/validate');
+const { authLimiter } = require('../middleware/rateLimiter');
+
+// Public routes
+router.post('/signup', authLimiter, authController.signupValidation, validate, authController.signup);
+router.post('/login', authLimiter, authController.loginValidation, validate, authController.login);
+
+// Protected routes
+router.get('/me', protect, authController.getMe);
+router.patch('/profile', protect, authController.updateProfile);
+router.patch('/password', protect, authController.changePassword);
+
+module.exports = router;

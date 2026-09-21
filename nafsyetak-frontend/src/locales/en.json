@@ -1,0 +1,582 @@
+{
+    "navbar": {
+        "brand": "Nafsyetak",
+        "home": "Home",
+        "about": "About",
+        "services": "Services",
+        "contact": "Contact",
+        "blog": "Blog",
+        "login": "Login",
+        "register": "Register",
+        "dashboard": "Dashboard",
+        "logout": "Logout",
+        "profile": "Profile"
+    },
+    "home": {
+        "hero": {
+            "title": "Find your inner peace",
+            "subtitle": "Professional Mental Health & Psychotherapy Services",
+            "description": "Strong emotional support tailored to your needs. Take the first step towards happiness and better health.",
+            "book_btn": "Book Now",
+            "services_btn": "Our Services",
+            "ai_btn": "AI Assistant"
+        },
+        "services": {
+            "title": "Our Services",
+            "subtitle": "Professional psychotherapy services tailored to your needs",
+            "view_details": "View Details",
+            "view_all": "View All Services"
+        },
+        "about": {
+            "title": "Who We Are",
+            "description1": "Nafsyetak is a professional mental health clinic dedicated to providing compassionate, evidence-based psychotherapy services.",
+            "description2": "Nafsyetak aims to lend a helping hand to everyone who needs it, whether through quick psychological consultations, long-term problem treatment, helping families understand their feelings, or helping couples and newly engaged pairs.",
+            "doctor_brief": "Specialist and psychological consultant, graduated with honors from Ain Shams University and the American Board.",
+            "learn_more": "Learn More About Us",
+            "why_choose_us": "Why Choose Us?",
+            "features": {
+                "licensed": "Licensed Professional Therapists",
+                "confidential": "Confidential & Safe Environment",
+                "evidence_based": "Evidence-Based Approaches",
+                "flexible": "Flexible Scheduling",
+                "ai_powered": "AI-Powered Support Tools"
+            }
+        },
+        "cta": {
+            "book": {
+                "title": "Book an Appointment",
+                "text": "Schedule your therapy session online in just a few clicks.",
+                "btn": "Book Now"
+            },
+            "ai": {
+                "title": "AI Wellness Assistant",
+                "text": "Get instant support and mental health resources 24/7.",
+                "btn": "Chat Now"
+            },
+            "contact": {
+                "title": "Contact Us",
+                "text": "Have questions? We're here to help you get started.",
+                "btn": "Get in Touch"
+            }
+        }
+    },
+    "about": {
+        "title": "Who We Are",
+        "subtitle": "Your journey to mental health and emotional well-being starts here",
+        "story": {
+            "title": "Our Story",
+            "p1": "Nafsyetak is a specialized mental health and psychotherapy clinic, founded with the goal of providing a safe and supportive environment for everyone seeking professional psychological help.",
+            "p2": "We believe that mental health is an essential part of overall health, and we strive to break the stigma associated with psychotherapy in our community. We provide our services with professionalism and complete confidentiality, focusing on the individual needs of each client."
+        },
+        "vision": {
+            "title": "Our Vision",
+            "text": "We strive to be the first choice in mental health, where everyone finds the appropriate support and treatment for their needs, in a safe and comfortable environment."
+        },
+        "mission": {
+            "title": "Our Mission",
+            "cards": {
+                "comprehensive": {
+                    "title": "Comprehensive Care",
+                    "text": "We provide comprehensive psychological care covering all aspects of mental and emotional health"
+                },
+                "privacy": {
+                    "title": "Complete Confidentiality",
+                    "text": "We maintain our clients' privacy with the highest standards of professional confidentiality"
+                },
+                "quality": {
+                    "title": "Quality & Professionalism",
+                    "text": "We are committed to the highest quality standards in providing specialized psychological services"
+                }
+            }
+        },
+        "approach": {
+            "title": "Our Therapeutic Approach",
+            "cards": {
+                "evidence": {
+                    "title": "Evidence-Based Therapy",
+                    "text": "We use scientifically proven therapeutic methods such as Cognitive Behavioral Therapy (CBT), Psychodynamic Therapy, and Dialectical Behavior Therapy (DBT)."
+                },
+                "collaborative": {
+                    "title": "Collaborative Approach",
+                    "text": "We believe in the importance of collaborating with our clients in setting treatment goals and developing a personalized treatment plan that suits their individual needs."
+                },
+                "growth": {
+                    "title": "Focus on Growth",
+                    "text": "We help our clients develop coping skills and psychological resilience to face life's challenges with confidence."
+                },
+                "tech": {
+                    "title": "Tech Support",
+                    "text": "We use the latest technologies including AI to provide additional support and help our clients around the clock."
+                }
+            }
+        },
+        "therapy_types": {
+            "title": "Types of Treatment Provided",
+            "subtitle": "Psychotherapy is a type of treatment based on dialogue with a trained psychological specialist. Types include:",
+            "cbt": {
+                "title": "1. Cognitive Behavioral Therapy (CBT)",
+                "text": "Connects thoughts, feelings, and behavior. Helps the individual modify negative thinking and adopt healthier behaviors. Highly effective in treating anxiety, depression, OCD, and social phobia."
+            },
+            "dbt": {
+                "title": "2. Dialectical Behavior Therapy (DBT)",
+                "text": "Originally developed to treat borderline personality disorder. Focuses on emotion regulation, distress tolerance, and healthy relationships. Includes mindfulness exercises."
+            },
+            "psychodynamic": {
+                "title": "3. Psychodynamic Therapy",
+                "text": "Focuses on unconscious internal psychological conflicts. Explores childhood and early relationships and their impact on the present. Similar to psychoanalysis but simpler and shorter in duration."
+            },
+            "humanistic": {
+                "title": "4. Humanistic Therapy",
+                "text": "Such as Carl Rogers' person-centered therapy. Focuses on unconditional acceptance, deep listening, and personal growth. Useful in enhancing self-confidence and self-esteem."
+            },
+            "behavior": {
+                "title": "5. Behavior Therapy",
+                "text": "Focuses on directly modifying undesirable behaviors. Used with children and adults, useful for issues like ADHD or addiction."
+            },
+            "couples_family": {
+                "title": "6. Couples / Family Therapy",
+                "text": "Used to solve marital or family problems. Enhances communication and understanding between individuals."
+            },
+            "counseling": {
+                "title": "Counseling",
+                "text": "Dialogue sessions shorter than psychotherapy. Helps in making decisions, solving life problems, and psychological support. Used in schools, work, marriage, or crises."
+            }
+        },
+        "values": {
+            "title": "Our Values",
+            "items": {
+                "empathy": {
+                    "title": "Empathy & Respect",
+                    "text": "We treat every client with empathy and respect, appreciating their unique experiences and feelings."
+                },
+                "learning": {
+                    "title": "Continuous Learning",
+                    "text": "We are committed to continuous professional development and keeping up with the latest research in mental health."
+                },
+                "inclusion": {
+                    "title": "Inclusion & Diversity",
+                    "text": "We welcome everyone regardless of their cultural, social, or religious backgrounds."
+                },
+                "hope": {
+                    "title": "Hope & Optimism",
+                    "text": "We believe in every person's ability to change and grow, and we work to promote hope and optimism."
+                }
+            }
+        },
+        "cta": {
+            "title": "Start Your Journey With Us Today",
+            "text": "We are here to help you every step of the way to mental health and well-being",
+            "book": "Book Appointment",
+            "contact": "Contact Us",
+            "services": "Our Services"
+        }
+    },
+    "contact": {
+        "title": "Contact Us",
+        "subtitle": "We are here to answer your inquiries and help you",
+        "form": {
+            "title": "Send Us a Message",
+            "success": "Thank you for contacting us!",
+            "success_msg": "Your message has been received and we will reply to you as soon as possible.",
+            "name": "Name",
+            "email": "Email",
+            "phone": "Phone Number",
+            "subject": "Subject",
+            "message": "Message",
+            "send": "Send Message",
+            "sending": "Sending...",
+            "placeholders": {
+                "name": "Enter your name",
+                "email": "example@email.com",
+                "phone": "Optional",
+                "message": "Write your message here...",
+                "select": "Select Subject"
+            },
+            "subjects": {
+                "general": "General Inquiry",
+                "booking": "Book Appointment",
+                "services": "Services Inquiry",
+                "complaint": "Complaint",
+                "suggestion": "Suggestion",
+                "other": "Other"
+            }
+        },
+        "faq": {
+            "title": "Have quick questions?",
+            "text": "Chat with our smart assistant for instant answers",
+            "btn": "Chat with AI Assistant"
+        },
+        "info": {
+            "title": "Contact Information",
+            "address": "Address",
+            "address_val": "Cairo, Egypt",
+            "email": "Email",
+            "phone": "Phone",
+            "hours": "Working Hours",
+            "hours_val": "All week except Friday, from 5 PM to 10 PM",
+            "hours_closed": "Friday: Closed",
+            "session_desc": "Each session is 45 minutes with a 15-minute break. For example, from 5:00 to 5:45, and the next session starts at 6:00."
+        },
+        "quick_links": {
+            "title": "Quick Links",
+            "book": "Book Appointment",
+            "services": "Browse Services",
+            "about": "Who We Are",
+            "faq": "FAQ"
+        },
+        "emergency": {
+            "title": "In Case of Emergency",
+            "text": "If you are facing a mental crisis, please contact local emergency services or go to the nearest hospital."
+        }
+    },
+    "footer": {
+        "rights": "All rights reserved.",
+        "description": "Professional mental health and psychotherapy services. Your journey to wellness starts here.",
+        "quick_links": "Quick Links",
+        "services": "Services",
+        "about": "About Us",
+        "blog": "Blog",
+        "faq": "FAQ",
+        "contact": "Contact",
+        "login": "Login",
+        "register": "Register",
+        "dashboard": "Dashboard",
+        "logout": "Logout",
+        "profile": "Profile",
+        "follow_us": "Follow Us"
+    },
+    "services_page": {
+        "title": "Our Therapeutic Services",
+        "subtitle": "We offer a variety of psychotherapy services designed to meet your needs",
+        "categories": {
+            "individual": "Individual Sessions",
+            "couples": "Couples Sessions",
+            "family": "Family Sessions",
+            "package": "Monthly Package (Individual Only)"
+        },
+        "pricing": {
+            "title": "Target Groups and Session Types",
+            "subtitle": "Everyone who thinks they need help. Quick consultations, individual sessions, family sessions, and sessions for married and newly engaged couples.",
+            "30min": "30 min = 300 EGP",
+            "45min": "45 min = 400 EGP",
+            "60min": "1 hour = 500 EGP",
+            "monthly": "Monthly Packages (Individual only) = 1400 EGP",
+            "notes_title": "Important Notes",
+            "session_system_title": "Session System"
+        },
+        "features": {
+            "professional": "Professional and personalized sessions",
+            "duration": "Session duration: {{duration}} minutes",
+            "confidential": "Complete confidentiality and continuous follow-up"
+        },
+        "price_unit": "EGP",
+        "per_session": "per session",
+        "per_month": "EGP / month",
+        "book_btn": "Book Now",
+        "details_btn": "View Full Details →",
+        "most_popular": "Most Popular",
+        "package": {
+            "special_offer": "⭐ Special Offer",
+            "features": {
+                "monthly": "Regular monthly sessions",
+                "discount": "Discounted rates",
+                "follow_up": "Continuous follow-up",
+                "support": "Support throughout the month"
+            },
+            "contact_btn": "📞 Contact Us",
+            "details_btn": "📋 Package Details",
+            "subscribe_btn": "Subscribe Now"
+        },
+        "cta": {
+            "title": "Have Questions?",
+            "text": "Our team is ready to help you choose the right service for your needs",
+            "contact_btn": "Contact Us",
+            "faq_btn": "FAQ"
+        },
+        "loading": "Loading services...",
+        "error": "Failed to load services"
+    },
+    "login": {
+        "title": "Welcome Back",
+        "subtitle": "Login to your Nafsyetak account",
+        "email_label": "Email Address",
+        "password_label": "Password",
+        "email_placeholder": "Enter your email",
+        "password_placeholder": "Enter your password",
+        "submit": "Login",
+        "submitting": "Logging in...",
+        "no_account": "Don't have an account?",
+        "signup_link": "Sign Up",
+        "demo": "Demo Credentials:",
+        "success": "Login successful!"
+    },
+    "signup": {
+        "title": "Create Account",
+        "subtitle": "Join Nafsyetak today",
+        "name_label": "Full Name",
+        "email_label": "Email Address",
+        "password_label": "Password",
+        "confirm_password_label": "Confirm Password",
+        "phone_label": "Phone Number (Optional)",
+        "name_placeholder": "Enter your full name",
+        "email_placeholder": "Enter your email",
+        "password_placeholder": "Create a password",
+        "confirm_password_placeholder": "Confirm password",
+        "phone_placeholder": "Enter your phone number",
+        "submit": "Sign Up",
+        "submitting": "Creating Account...",
+        "has_account": "Already have an account?",
+        "login_link": "Login",
+        "errors": {
+            "password_match": "Passwords do not match",
+            "password_length": "Password must be at least 6 characters"
+        },
+        "success": "Account created successfully!"
+    },
+    "blog_page": {
+        "title": "Blog",
+        "subtitle": "Articles and resources for mental health and well-being",
+        "search_placeholder": "Search articles...",
+        "categories": {
+            "all": "All",
+            "depression": "Depression",
+            "anxiety": "Anxiety",
+            "relationships": "Relationships",
+            "self_care": "Self Care",
+            "therapy": "Therapy",
+            "جديد": "New",
+            "other": "Other"
+        },
+        "loading": "Loading articles...",
+        "no_articles": "No Articles Found",
+        "no_articles_text": "We couldn't find any articles matching your search. Try different keywords.",
+        "coming_soon": "Articles coming soon!",
+        "count_text": "{{count}} article(s)",
+        "read_more": "Read More"
+    },
+    "faq_page": {
+        "title": "FAQ & AI Assistant",
+        "subtitle": "Get answers to your questions and use our AI tools",
+        "tabs": {
+            "faq": "FAQ",
+            "chat": "Smart Chat",
+            "infographic": "Infographic",
+            "mood": "Mood Visuals",
+            "tips": "Health Tips"
+        },
+        "faqs": {
+            "title": "Frequently Asked Questions",
+            "items": {
+                "q1": {
+                    "question": "What is psychotherapy?",
+                    "answer": "Psychotherapy is a therapeutic process aimed at helping individuals understand their feelings, thoughts, and behaviors, and develop strategies to cope with psychological and emotional challenges."
+                },
+                "q2": {
+                    "question": "What are the signs that I need psychotherapy?",
+                    "answer": "You can book an appointment for inquiry and questioning as a preliminary identification of the problem."
+                },
+                "q3": {
+                    "question": "What is special about your service?",
+                    "answer": "Appropriate price for distinguished and excellent service, and a largely guaranteed result with the client's response and help for themselves."
+                },
+                "q4": {
+                    "question": "How does the treatment process work?",
+                    "answer": "We start with listening sessions to identify and understand the problem and determine the appropriate treatment for it. After that, appointments are booked with the client according to their need and regularly, for example, once or twice a week. The session duration is about 45 minutes, and an approximate treatment period is determined, which can be longer or shorter. Stopping treatment depends on the doctor's opinion and the client's feeling."
+                },
+                "q5": {
+                    "question": "How many sessions will I need to finish treatment?",
+                    "answer": "This is determined based on the patient's response and the degree of regularity in the sessions."
+                },
+                "q6": {
+                    "question": "If the session time ends, is the session terminated even while the client is speaking?",
+                    "answer": "No, of course, the session is managed according to time."
+                },
+                "q7": {
+                    "question": "Can I increase the session time if I think I need more time? How much is the extra time?",
+                    "answer": "Yes, up to a maximum of two consecutive sessions."
+                },
+                "q8": {
+                    "question": "Are sessions confidential?",
+                    "answer": "Yes, all therapy sessions are completely confidential. We are committed to protecting your privacy according to the highest professional and ethical standards."
+                }
+            }
+        },
+        "chat": {
+            "title": "Smart Chat",
+            "welcome": "Hello! I am your Nafsyetak smart assistant.",
+            "subtitle": "Ask me any question about mental health",
+            "placeholder": "Type your message here...",
+            "send": "Send",
+            "disclaimer": "Disclaimer: This smart assistant is for educational purposes only and is not a substitute for professional advice."
+        },
+        "infographic": {
+            "title": "Infographic Generator",
+            "subtitle": "Enter a mental health topic to generate an educational infographic",
+            "placeholder": "e.g., Depression, Anxiety, Self-care...",
+            "generate": "Generate",
+            "generating": "Generating...",
+            "download": "Download Infographic"
+        },
+        "mood": {
+            "title": "How do you feel today?",
+            "subtitle": "Select your current mood to create a personalized visual",
+            "generating": "Generating visual...",
+            "moods": {
+                "happy": "Happy",
+                "sad": "Sad",
+                "anxious": "Anxious",
+                "angry": "Angry",
+                "tired": "Tired",
+                "excited": "Excited"
+            }
+        },
+        "tips": {
+            "title": "Mental Health Tips",
+            "select_category": "Select Category",
+            "get_tips": "Get Tips",
+            "generating": "Generating...",
+            "categories": {
+                "general": "General Tips",
+                "stress": "Stress Management",
+                "sleep": "Sleep Improvement",
+                "anxiety": "Anxiety Management",
+                "depression": "Depression Management",
+                "relationships": "Relationship Improvement"
+            }
+        },
+        "cta": {
+            "title": "Need Professional Help?",
+            "book_btn": "Book Appointment",
+            "contact_btn": "Contact Us"
+        }
+    },
+    "booking_page": {
+        "title": "Book Your Appointment",
+        "subtitle": "Simple steps to book",
+        "steps": {
+            "step1": "1. Select Service",
+            "step2": "2. Select Date",
+            "step3": "3. Select Time"
+        },
+        "form": {
+            "select_service_title": "1. Select Service",
+            "select_service_placeholder": "-- Select Service --",
+            "select_date_title": "2. Select Date",
+            "date_hint": "You can book up to 60 days in advance",
+            "select_time_title": "3. Select Time",
+            "notes_title": "Additional Notes (Optional)",
+            "notes_placeholder": "Any special notes or additional information...",
+            "submit": "Confirm Booking",
+            "submitting": "Booking...",
+            "cancel": "Cancel",
+            "summary": "Booking Summary"
+        },
+        "summary": {
+            "service": "Service",
+            "date": "Date",
+            "time": "Time",
+            "duration": "Duration",
+            "price": "Price",
+            "minutes": "minutes",
+            "currency": "EGP"
+        },
+        "messages": {
+            "loading_services": "Loading services...",
+            "loading_slots": "Loading available slots...",
+            "select_first": "Please select service and date first",
+            "no_slots": "No slots available on this day. Please choose another day.",
+            "slots_available": "{{count}} slots available",
+            "success": "Appointment booked successfully!",
+            "error": "Booking failed. Please try again.",
+            "fetch_services_error": "Failed to load services",
+            "fetch_slots_error": "Failed to load available slots"
+        }
+    },
+    "profile_page": {
+        "title": "My Profile",
+        "edit_profile": "Edit Profile",
+        "book_new": "Book New Appointment",
+        "logout": "Logout",
+        "upcoming_bookings": "Upcoming Appointments",
+        "past_bookings": "Past Appointments",
+        "no_upcoming": "No upcoming appointments.",
+        "no_past": "No past appointments",
+        "book_now": "Book Now",
+        "cancel_booking": "Cancel Booking",
+        "cancel_confirm": "Are you sure you want to cancel this booking?",
+        "deleted_service": "Deleted service",
+        "status": {
+            "confirmed": "Confirmed",
+            "pending": "Pending",
+            "cancelled": "Cancelled",
+            "completed": "Completed"
+        },
+        "modal": {
+            "title": "Edit Profile",
+            "name_label": "Name",
+            "phone_label": "Phone Number",
+            "phone_placeholder": "Optional",
+            "email_label": "Email",
+            "email_hint": "Email cannot be changed",
+            "cancel": "Cancel",
+            "save": "Save Changes",
+            "saving": "Saving..."
+        },
+        "messages": {
+            "fetch_error": "Failed to load bookings",
+            "cancel_success": "Booking cancelled successfully",
+            "cancel_error": "Failed to cancel booking",
+            "update_success": "Profile updated successfully",
+            "update_error": "Failed to update profile"
+        }
+    },
+    "blog_article": {
+        "loading": "Loading article...",
+        "error_loading": "Failed to load article",
+        "not_found": "Article not found",
+        "back_to_blog": "Back to Blog",
+        "tags": "Tags",
+        "cta": {
+            "title": "Need psychological support?",
+            "subtitle": "Book a session with a specialized therapist today",
+            "book": "Book Now",
+            "contact": "Contact Us"
+        }
+    },
+    "service_detail": {
+        "loading": "Loading details...",
+        "error_loading": "Failed to load service details. Please try again.",
+        "not_found": "Service not found",
+        "back_to_services": "Back to Services",
+        "about": "About This Service",
+        "benefits": "Benefits of This Service",
+        "session_details": "Session Details",
+        "who_is_for": "Who Is This For?",
+        "per_session": "per session",
+        "duration": "Duration",
+        "type": "Type",
+        "status": "Status",
+        "available": "Available",
+        "unavailable": "Unavailable",
+        "minutes": "minutes",
+        "currency": "EGP",
+        "book_now": "Book Now",
+        "contact_us": "Contact Us",
+        "login_required": "💡 You must login first to book an appointment",
+        "help": {
+            "title": "Need help?",
+            "subtitle": "Contact us for a free consultation",
+            "chat": "Chat with AI Assistant"
+        },
+        "for_individual": "This service is suitable for individuals seeking personal and customized psychological support.",
+        "for_couples": "This service is designed for couples who want to improve their relationship and resolve conflicts.",
+        "for_family": "This service is ideal for families seeking to improve communication and resolve family issues.",
+        "for_package": "This package is suitable for those who need regular and comprehensive follow-up throughout the month.",
+        "category_names": {
+            "individual": "Individual Sessions",
+            "couples": "Couples Sessions",
+            "family": "Family Sessions",
+            "package": "Monthly Package"
+        }
+    }
+}

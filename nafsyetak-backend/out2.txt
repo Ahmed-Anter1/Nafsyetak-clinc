@@ -1,0 +1,50 @@
+Note: Unnecessary use of -X or --request, POST is already inferred.
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:5000...
+* Connected to 127.0.0.1 (127.0.0.1) port 5000
+* using HTTP/1.x
+> POST /api/auth/login HTTP/1.1
+> Host: 127.0.0.1:5000
+> User-Agent: curl/8.13.0
+> Accept: */*
+> Content-Type: application/json
+> Origin: http://localhost:3000
+> Content-Length: 67
+> 
+} [67 bytes data]
+* upload completely sent off: 67 bytes
+< HTTP/1.1 200 OK
+< Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+< Cross-Origin-Opener-Policy: same-origin
+< Cross-Origin-Resource-Policy: cross-origin
+< Origin-Agent-Cluster: ?1
+< Referrer-Policy: no-referrer
+< Strict-Transport-Security: max-age=15552000; includeSubDomains
+< X-Content-Type-Options: nosniff
+< X-DNS-Prefetch-Control: off
+< X-Download-Options: noopen
+< X-Frame-Options: SAMEORIGIN
+< X-Permitted-Cross-Domain-Policies: none
+< X-XSS-Protection: 0
+< Access-Control-Allow-Origin: http://localhost:3000
+< Vary: Origin
+< Access-Control-Allow-Credentials: true
+< RateLimit-Policy: 100;w=900
+< RateLimit-Limit: 100
+< RateLimit-Remaining: 99
+< RateLimit-Reset: 900
+< X-RateLimit-Limit: 5
+< X-RateLimit-Remaining: 4
+< Date: Sat, 28 Feb 2026 01:23:53 GMT
+< X-RateLimit-Reset: 1772242734
+< Content-Type: application/json; charset=utf-8
+< Content-Length: 348
+< ETag: W/"15c-3iAeOVlcoFaMPzwWgDdNO+rBGuA"
+< Connection: keep-alive
+< Keep-Alive: timeout=5
+< 
+{ [348 bytes data]
+100   415  100   348  100    67    888    171 --:--:-- --:--:-- --:--:--  1061
+* Connection #0 to host 127.0.0.1 left intact
+{"success":true,"message":"Login successful","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YTIxNzhjMzdkM2JjMjE0ODM1ZmVmOSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3MjI0MTgzMywiZXhwIjoxNzcyODQ2NjMzfQ.1T6eX1N5UimmMvDKxSn5r1iwQskurOnMU3CTRgDPnks","user":{"id":"69a2178c37d3bc214835fef9","name":"Admin","email":"admin@nafsyetak.com","role":"admin"}}

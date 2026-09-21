@@ -1,0 +1,270 @@
+const Article = require('../models/Article');
+const groqService = require('../services/groqService');
+const multer = require('multer');
+const path = require('path');
+const fs = require('fs');
+
+// Configure multer for image uploads
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        const uploadPath = process.env.UPLOAD_PATH || './uploads/articles';
+        if (!fs.existsSync(uploadPath)) {
+            fs.mkdirSync(uploadPath, { recursive: true });
+        }
+        cb(null, uploadPath);
+    },
+    filename: (req, file, cb) => {
+        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+        cb(null, `article-${uniqueSuffix}${path.extname(file.originalname)}`);
+    }
+});
+
+exports.upload = multer({
+    storage,
+    limits: { fileSize: 5242880 },
+    fileFilter: (req, file, cb) => {
+        const allowedTypes = /jpeg|jpg|png|gif|webp/;
+        if (allowedTypes.test(path.extname(file.originalname).toLowerCase())) {
+            cb(null, true);
+        } else {
+            cb(new Error('Only image files are allowed'));
+        }
+    }
+});
+
+// Generate slug from title
+function generateSlug(title) {
+    return title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+}
+
+// @desc    Get all articles (published or all for admin)
+// @route   GET /api/articles?includeUnpublished=true
+// @access  Public (published only) / Admin (all)
+exports.getArticles = async (req, res, next) => {
+    try {
+        const { search, category, page = 1, limit = 10, includeUnpublished } = req.query;
+        const filter = {};
+
+        // Only filter by published if not including unpublished (for admin)
+        if (includeUnpublished !== 'true') {
+            filter.published = true;
+        }
+
+        if (search) {
+            filter.$text = { $search: search };
+        }
+
+        if (category) {
+            filter.category = category;
+        }
+
+        const skip = (parseInt(page) - 1) * parseInt(limit);
+        const articles = await Article.find(filter)
+            .populate('author', 'name')
+            .sort({ createdAt: -1 })
+            .limit(parseInt(limit))
+            .skip(skip)
+            .select('-content');
+
+        const total = await Article.countDocuments(filter);
+
+        res.json({
+            success: true,
+            count: articles.length,
+            total,
+            page: parseInt(page),
+            pages: Math.ceil(total / parseInt(limit)),
+            articles
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+// @desc    Get article by slug
+// @route   GET /api/articles/:slug
+// @access  Public
+exports.getArticleBySlug = async (req, res, next) => {
+    try {
+        const article = await Article.findOne({
+            slug: req.params.slug,
+            published: true
+        }).populate('author', 'name');
+
+        if (!article) {
+            return res.status(404).json({
+                success: false,
+                message: 'Article not found'
+            });
+        }
+
+        res.json({
+            success: true,
+            article
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+// @desc    Create article (Admin)
+// @route   POST /api/articles
+// @access  Private/Admin
+exports.createArticle = async (req, res, next) => {
+    try {
+        const { title, content, excerpt, tags, category, published, slug } = req.body;
+
+        const articleData = {
+            title,
+            slug: slug || generateSlug(title),
+            content,
+            excerpt,
+            tags: tags ? (Array.isArray(tags) ? tags : tags.split(',').map(t => t.trim())) : [],
+            category,
+            published: published === 'true' || published === true,
+            author: req.user._id
+        };
+
+        if (req.file) {
+            articleData.featuredImage = `/uploads/articles/${req.file.filename}`;
+        }
+
+        const article = await Article.create(articleData);
+
+        res.status(201).json({
+            success: true,
+            message: 'Article created successfully',
+            article
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+// @desc    Update article (Admin)
+// @route   PATCH /api/articles/:id
+// @access  Private/Admin
+exports.updateArticle = async (req, res, next) => {
+    try {
+        const { title, content, excerpt, tags, category, published, slug } = req.body;
+
+        const updateData = {
+            title,
+            content,
+            excerpt,
+            tags: tags ? (Array.isArray(tags) ? tags : tags.split(',').map(t => t.trim())) : undefined,
+            category,
+            published: published === 'true' || published === true
+        };
+
+        if (title) {
+            updateData.slug = slug || generateSlug(title);
+        }
+
+        if (req.file) {
+            updateData.featuredImage = `/uploads/articles/${req.file.filename}`;
+        }
+
+        const article = await Article.findByIdAndUpdate(
+            req.params.id,
+            updateData,
+            { new: true, runValidators: true }
+        );
+
+        if (!article) {
+            return res.status(404).json({
+                success: false,
+                message: 'Article not found'
+            });
+        }
+
+        res.json({
+            success: true,
+            message: 'Article updated successfully',
+            article
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+// @desc    Delete article (Admin)
+// @route   DELETE /api/articles/:id
+// @access  Private/Admin
+exports.deleteArticle = async (req, res, next) => {
+    try {
+        const article = await Article.findByIdAndDelete(req.params.id);
+
+        if (!article) {
+            return res.status(404).json({
+                success: false,
+                message: 'Article not found'
+            });
+        }
+
+        res.json({
+            success: true,
+            message: 'Article deleted successfully'
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+// @desc    AI assist for blog content (Admin)
+// @route   POST /api/articles/ai-assist
+// @access  Private/Admin
+exports.aiAssist = async (req, res, next) => {
+    try {
+        const { type, input } = req.body;
+
+        if (!type || !input) {
+            return res.status(400).json({
+                success: false,
+                message: 'Type and input are required'
+            });
+        }
+
+        let result;
+
+        switch (type) {
+            case 'title':
+                result = await groqService.chatCompletion([
+                    { role: 'system', content: 'Generate an SEO-friendly, engaging blog title. Return only the title, nothing else.' },
+                    { role: 'user', content: `Generate a blog title for: ${input}` }
+                ], { temperature: 0.8, max_tokens: 100 });
+                break;
+
+            case 'summary':
+                result = await groqService.chatCompletion([
+                    { role: 'system', content: 'Create a concise, engaging summary (2-3 sentences). Return only the summary.' },
+                    { role: 'user', content: `Summarize this content: ${input.substring(0, 1000)}` }
+                ], { temperature: 0.7, max_tokens: 200 });
+                break;
+
+            case 'seo':
+                result = await groqService.chatCompletion([
+                    { role: 'system', content: 'Generate SEO meta description (150-160 characters). Return only the description.' },
+                    { role: 'user', content: `Generate SEO description for: ${input}` }
+                ], { temperature: 0.7, max_tokens: 100 });
+                break;
+
+            default:
+                return res.status(400).json({
+                    success: false,
+                    message: 'Invalid AI assist type'
+                });
+        }
+
+        res.json({
+            success: true,
+            type,
+            result: result.trim()
+        });
+    } catch (error) {
+        next(error);
+    }
+};
