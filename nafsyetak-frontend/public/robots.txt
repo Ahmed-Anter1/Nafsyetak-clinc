@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dashing-sunburst-485cea.netlify.app/sitemap.xml

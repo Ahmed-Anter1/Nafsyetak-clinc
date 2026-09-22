@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import axios from '../api/axios';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
+import { siteContact } from '../config/site';
 
 const Contact = () => {
     const { t } = useTranslation();
@@ -202,31 +203,29 @@ const Contact = () => {
                                             </div>
                                         </div>
 
-                                        <div className="d-flex align-items-start mb-4">
+                                        {(siteContact.email || siteContact.supportEmail) && <div className="d-flex align-items-start mb-4">
                                             <div className="bg-light p-3 rounded-circle me-3 text-primary d-none">
                                             </div>
                                             <div>
                                                 <h6 className="fw-bold mb-1">{t('contact.info.email')}</h6>
                                                 <p className="text-muted mb-0">
-                                                    info@nafsyetak.com
-                                                    <br />
-                                                    support@nafsyetak.com
+                                                    {siteContact.email}
+                                                    {siteContact.email && siteContact.supportEmail && <br />}
+                                                    {siteContact.supportEmail}
                                                 </p>
                                             </div>
-                                        </div>
+                                        </div>}
 
-                                        <div className="d-flex align-items-start mb-4">
+                                        {siteContact.phone && <div className="d-flex align-items-start mb-4">
                                             <div className="bg-light p-3 rounded-circle me-3 text-primary d-none">
                                             </div>
                                             <div>
                                                 <h6 className="fw-bold mb-1">{t('contact.info.phone')}</h6>
                                                 <p className="text-muted mb-0">
-                                                    +20 123 456 7890
-                                                    <br />
-                                                    +20 100 000 0000
+                                                    {siteContact.phone}
                                                 </p>
                                             </div>
-                                        </div>
+                                        </div>}
 
                                         <div className="d-flex align-items-start">
                                             <div className="bg-light p-3 rounded-circle me-3 text-primary d-none">

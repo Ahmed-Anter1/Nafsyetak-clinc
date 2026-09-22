@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Container, Row, Col } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
+import { siteContact, socialLinks } from '../config/site';
 
 const Footer = () => {
     const { t } = useTranslation();
@@ -36,29 +37,24 @@ const Footer = () => {
                     <Col md={3} className="mb-4">
                         <h6 className="fw-bold mb-3">{t('footer.contact')}</h6>
                         <ul className="list-unstyled text-white-50">
-                            <li className="mb-2">info@nafsyetak.com</li>
-                            <li className="mb-2">+20 123 456 7890</li>
+                            {siteContact.email && <li className="mb-2">{siteContact.email}</li>}
+                            {siteContact.phone && <li className="mb-2">{siteContact.phone}</li>}
                             <li className="mb-2">{t('contact.info.address_val')}</li>
                         </ul>
                     </Col>
 
-                    <Col md={3} className="mb-4">
-                        <h6 className="fw-bold mb-3">{t('footer.follow_us')}</h6>
-                        <div className="d-flex gap-3">
-                            <a href="https://facebook.com" className="text-white-50 text-decoration-none" target="_blank" rel="noreferrer">
-                                Facebook
-                            </a>
-                            <a href="https://instagram.com" className="text-white-50 text-decoration-none" target="_blank" rel="noreferrer">
-                                Instagram
-                            </a>
-                            <a href="https://twitter.com" className="text-white-50 text-decoration-none" target="_blank" rel="noreferrer">
-                                Twitter
-                            </a>
-                            <a href="https://linkedin.com" className="text-white-50 text-decoration-none" target="_blank" rel="noreferrer">
-                                LinkedIn
-                            </a>
-                        </div>
-                    </Col>
+                    {socialLinks.length > 0 && (
+                        <Col md={3} className="mb-4">
+                            <h6 className="fw-bold mb-3">{t('footer.follow_us')}</h6>
+                            <div className="d-flex gap-3 flex-wrap">
+                                {socialLinks.map(([label, url]) => (
+                                    <a key={label} href={url} className="text-white-50 text-decoration-none" target="_blank" rel="noreferrer">
+                                        {label}
+                                    </a>
+                                ))}
+                            </div>
+                        </Col>
+                    )}
                 </Row>
 
                 <hr className="my-4 bg-white opacity-25" />

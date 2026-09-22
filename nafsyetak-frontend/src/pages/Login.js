@@ -124,10 +124,6 @@ const Login = () => {
                                     </Button>
                                 </p>
 
-                                <div className="mt-4 p-3 bg-light rounded">
-                                    <p className="text-muted small mb-2"><strong>{t('login.demo')}</strong></p>
-                                    <p className="text-muted small mb-1" dir="ltr">Admin: admin@nafsyetak.com / ChangeThisPassword123!</p>
-                                </div>
                             </Card.Body>
                         </Card>
                     </Col>

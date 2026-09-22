@@ -23,27 +23,44 @@ const clinicRoutes = require('./routes/clinic');
 // Initialize Express app
 const app = express();
 
-// Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-})
-    .then(() => {
-        console.log('✅ MongoDB connected successfully');
-        // Seed admin account if needed
-        require('./utils/seedAdmin')();
-    })
-    .catch(err => {
-        console.error('❌ MongoDB connection error:', err);
-        process.exit(1);
-    });
+let initializationPromise;
+
+const initializeApp = () => {
+    if (!initializationPromise) {
+        if (!process.env.MONGODB_URI) {
+            initializationPromise = Promise.reject(new Error('MONGODB_URI is not configured'));
+        } else {
+            initializationPromise = mongoose.connect(process.env.MONGODB_URI)
+                .then(async () => {
+                    console.log('MongoDB connected successfully');
+                    await require('./utils/seedAdmin')();
+                });
+        }
+    }
+
+    return initializationPromise;
+};
 
 // Middleware
 app.use(helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' }
 })); // Security headers
+const configuredOrigins = (process.env.FRONTEND_URL || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+if (process.env.NODE_ENV !== 'production') {
+    configuredOrigins.push('http://localhost:3000');
+}
+
 app.use(cors({
-    origin: true, // Allow all origins for development and ease of access
+    origin(origin, callback) {
+        if (!origin || configuredOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+        return callback(new Error('Origin is not allowed by CORS'));
+    },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
@@ -53,6 +70,16 @@ app.use(express.urlencoded({ extended: true }));
 // fileUpload middleware removed globally to avoid conflict with multer
 // It will be added to specific routes that need it in admin.js
 app.use(morgan('dev')); // Logging
+
+app.use(async (req, res, next) => {
+    try {
+        await initializeApp();
+        next();
+    } catch (error) {
+        console.error('Application initialization failed:', error.message);
+        res.status(503).json({ success: false, message: 'Service temporarily unavailable' });
+    }
+});
 
 // Serve static files (uploads)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
@@ -85,16 +112,25 @@ app.use(notFound);
 // Error handler (must be last)
 app.use(errorHandler);
 
-// Start server
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-    console.log(`🚀 Server running on port ${PORT}`);
-    console.log(`📍 Environment: ${process.env.NODE_ENV || 'development'}`);
-    console.log(`🌐 Frontend URL: ${process.env.FRONTEND_URL}`);
-});
+// Start the HTTP listener only when running as a standalone Node process.
+if (require.main === module) {
+    const PORT = process.env.PORT || 5000;
+    initializeApp()
+        .then(() => {
+            app.listen(PORT, () => {
+                console.log(`Server running on port ${PORT}`);
+                console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
+            });
+        })
+        .catch((error) => {
+            console.error('Server startup failed:', error.message);
+            process.exit(1);
+        });
+}
 
 // Handle unhandled promise rejections
 process.on('unhandledRejection', (err) => {
-    console.error('❌ Unhandled Rejection:', err);
-    process.exit(1);
+    console.error('Unhandled Rejection:', err);
 });
+
+module.exports = app;
