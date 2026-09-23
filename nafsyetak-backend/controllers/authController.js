@@ -1,5 +1,7 @@
 const User = require('../models/User');
 const { body } = require('express-validator');
+const crypto = require('crypto');
+const { sendPasswordResetEmail } = require('../utils/emailService');
 
 // Validation rules
 exports.signupValidation = [
@@ -13,6 +15,101 @@ exports.loginValidation = [
     body('email').isEmail().normalizeEmail().withMessage('Please provide a valid email'),
     body('password').notEmpty().withMessage('Password is required')
 ];
+
+exports.forgotPasswordValidation = [
+    body('email').isEmail().normalizeEmail().withMessage('Please provide a valid email')
+];
+
+exports.resetPasswordValidation = [
+    body('password').isLength({ min: 8 }).withMessage('Password must be at least 8 characters'),
+    body('confirmPassword').custom((value, { req }) => {
+        if (value !== req.body.password) {
+            throw new Error('Passwords do not match');
+        }
+        return true;
+    })
+];
+
+const genericRecoveryMessage = 'If an account exists for this email, a password reset link has been sent.';
+
+// @desc    Request a password reset email
+// @route   POST /api/auth/forgot-password
+// @access  Public
+exports.forgotPassword = async (req, res, next) => {
+    try {
+        const user = await User.findOne({ email: req.body.email });
+
+        // Always return the same response so callers cannot discover registered emails.
+        if (!user) {
+            return res.json({ success: true, message: genericRecoveryMessage });
+        }
+
+        const resetToken = crypto.randomBytes(32).toString('hex');
+        user.passwordResetToken = crypto.createHash('sha256').update(resetToken).digest('hex');
+        user.passwordResetExpires = Date.now() + 15 * 60 * 1000;
+        await user.save({ validateBeforeSave: false });
+
+        const frontendUrl = process.env.PASSWORD_RESET_FRONTEND_URL
+            || (process.env.FRONTEND_URL || '').split(',').map((origin) => origin.trim()).filter(Boolean)[0];
+
+        if (!frontendUrl) {
+            throw new Error('PASSWORD_RESET_FRONTEND_URL is not configured');
+        }
+
+        const resetUrl = `${frontendUrl.replace(/\/$/, '')}/reset-password/${resetToken}`;
+
+        try {
+            await sendPasswordResetEmail({
+                to: user.email,
+                name: user.name,
+                resetUrl
+            });
+        } catch (emailError) {
+            user.passwordResetToken = undefined;
+            user.passwordResetExpires = undefined;
+            await user.save({ validateBeforeSave: false });
+            console.error('Password reset email failed:', emailError.message);
+
+            return res.json({ success: true, message: genericRecoveryMessage });
+        }
+
+        return res.json({ success: true, message: genericRecoveryMessage });
+    } catch (error) {
+        next(error);
+    }
+};
+
+// @desc    Reset a forgotten password using a single-use token
+// @route   PATCH /api/auth/reset-password/:token
+// @access  Public
+exports.resetPassword = async (req, res, next) => {
+    try {
+        const tokenHash = crypto.createHash('sha256').update(req.params.token).digest('hex');
+        const user = await User.findOne({
+            passwordResetToken: tokenHash,
+            passwordResetExpires: { $gt: Date.now() }
+        }).select('+passwordResetToken +passwordResetExpires');
+
+        if (!user) {
+            return res.status(400).json({
+                success: false,
+                message: 'This password reset link is invalid or has expired.'
+            });
+        }
+
+        user.password = req.body.password;
+        user.passwordResetToken = undefined;
+        user.passwordResetExpires = undefined;
+        await user.save();
+
+        return res.json({
+            success: true,
+            message: 'Password reset successfully. You can now sign in.'
+        });
+    } catch (error) {
+        next(error);
+    }
+};
 
 // @desc    Register new user
 // @route   POST /api/auth/signup

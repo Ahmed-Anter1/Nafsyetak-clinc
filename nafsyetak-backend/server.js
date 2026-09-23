@@ -23,6 +23,9 @@ const clinicRoutes = require('./routes/clinic');
 // Initialize Express app
 const app = express();
 
+// Vercel forwards the original client IP through its trusted proxy layer.
+app.set('trust proxy', 1);
+
 let initializationPromise;
 
 const initializeApp = () => {

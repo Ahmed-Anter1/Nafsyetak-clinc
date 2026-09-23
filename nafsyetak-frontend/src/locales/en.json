@@ -308,7 +308,29 @@
         "no_account": "Don't have an account?",
         "signup_link": "Sign Up",
         "demo": "Demo Credentials:",
-        "success": "Login successful!"
+        "success": "Login successful!",
+        "forgot_password": "Forgot password?"
+    },
+    "password_recovery": {
+        "forgot_title": "Forgot your password?",
+        "forgot_subtitle": "Enter your email and we will send you a secure password reset link",
+        "email_label": "Email address",
+        "email_placeholder": "Enter your email",
+        "send_link": "Send reset link",
+        "sending": "Sending...",
+        "back_to_login": "Back to login",
+        "request_success": "If this email is registered, a password reset link will arrive shortly.",
+        "request_error": "Password recovery is temporarily unavailable. Please try again later.",
+        "reset_title": "Choose a new password",
+        "reset_subtitle": "Use at least 8 characters",
+        "new_password": "New password",
+        "confirm_password": "Confirm new password",
+        "reset_button": "Save new password",
+        "resetting": "Saving...",
+        "passwords_mismatch": "Passwords do not match",
+        "reset_error": "This link is invalid or has expired.",
+        "reset_success": "Your password was reset successfully. You can now sign in.",
+        "sign_in": "Sign in"
     },
     "signup": {
         "title": "Create Account",
