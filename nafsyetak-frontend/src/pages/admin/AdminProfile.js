@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Row, Col, Card, Form, Button, Table, Badge, Modal, Alert, Spinner } from 'react-bootstrap';
-import axios from '../../api/axios';
+import axios, { resolveMediaUrl } from '../../api/axios';
 import { toast } from 'react-toastify';
 
 const AdminProfile = () => {
@@ -86,7 +86,7 @@ const AdminProfile = () => {
                             <h5 className="fw-bold mb-4">صورة الطبيب (الصفحة الرئيسية)</h5>
                             <div className="text-center mb-4">
                                 <img
-                                    src={settings?.doctorImage || '/dr-photo.jpg'}
+                                    src={resolveMediaUrl(settings?.doctorImage, '/dr-photo.jpg')}
                                     alt="Doctor"
                                     className="img-fluid rounded-circle shadow-sm mb-3"
                                     style={{ width: '200px', height: '200px', objectFit: 'cover', border: '5px solid var(--gray-100)' }}

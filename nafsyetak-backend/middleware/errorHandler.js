@@ -25,6 +25,13 @@ exports.errorHandler = (err, req, res, next) => {
         error = { message, statusCode: 400 };
     }
 
+    if (err.name === 'MulterError' || err.message?.startsWith('Only JPG')) {
+        error = {
+            message: err.code === 'LIMIT_FILE_SIZE' ? 'Image is too large' : err.message,
+            statusCode: 400
+        };
+    }
+
     // JWT errors
     if (err.name === 'JsonWebTokenError') {
         const message = 'Invalid token';

@@ -1,6 +1,14 @@
 import axios from 'axios';
 
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const BACKEND_URL = API_URL.replace(/\/api\/?$/, '');
+
+export const resolveMediaUrl = (value, fallback = '') => {
+    if (!value) return fallback;
+    if (/^(https?:|data:|blob:)/i.test(value)) return value;
+    if (!value.startsWith('/api/') && !value.startsWith('/uploads/')) return value;
+    return `${BACKEND_URL}${value}`;
+};
 
 const axiosInstance = axios.create({
     baseURL: API_URL,

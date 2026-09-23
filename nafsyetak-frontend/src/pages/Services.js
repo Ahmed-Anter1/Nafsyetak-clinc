@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Card, Button, Badge, Spinner } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import axios from '../api/axios';
+import axios, { resolveMediaUrl } from '../api/axios';
 import { useTranslation } from 'react-i18next';
-
-const BACKEND_URL = process.env.REACT_APP_API_URL?.replace('/api', '') || 'http://localhost:5000';
 
 const Services = () => {
     const { t, i18n } = useTranslation();
@@ -143,7 +141,7 @@ const Services = () => {
                                         {service.image ? (
                                             <div style={{ height: '200px', overflow: 'hidden' }}>
                                                 <img
-                                                    src={`${BACKEND_URL}${service.image}`}
+                                                    src={resolveMediaUrl(service.image)}
                                                     alt={service.name}
                                                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                                 />

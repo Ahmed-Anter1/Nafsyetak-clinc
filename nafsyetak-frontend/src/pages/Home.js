@@ -2,10 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from '../api/axios';
+import axios, { resolveMediaUrl } from '../api/axios';
 import { useAuth } from '../hooks/useAuth';
-
-const BACKEND_URL = process.env.REACT_APP_API_URL?.replace('/api', '') || 'http://localhost:5000';
 
 const Home = () => {
     const { t } = useTranslation();
@@ -58,7 +56,7 @@ const Home = () => {
                                     zIndex: 0
                                 }}></div>
                                 <img
-                                    src={settings?.doctorImage ? `${BACKEND_URL}${settings.doctorImage}` : "/dr-photo.jpg"}
+                                    src={resolveMediaUrl(settings?.doctorImage, '/dr-photo.jpg')}
                                     alt="Doctor"
                                     className="img-fluid rounded-circle position-relative shadow"
                                     style={{ zIndex: 1, width: '400px', height: '400px', objectFit: 'cover', border: '8px solid white' }}
@@ -119,7 +117,7 @@ const Home = () => {
                                             {service.image ? (
                                                 <div style={{ height: '200px', overflow: 'hidden', borderTopLeftRadius: 'var(--bs-card-inner-border-radius)', borderTopRightRadius: 'var(--bs-card-inner-border-radius)' }}>
                                                     <img
-                                                        src={`${BACKEND_URL}${service.image}`}
+                                                        src={resolveMediaUrl(service.image)}
                                                         alt={service.name}
                                                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                                     />
