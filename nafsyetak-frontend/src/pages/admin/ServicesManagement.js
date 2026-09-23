@@ -1,9 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Table, Button, Badge, Spinner, Modal, Form, Alert, Image } from 'react-bootstrap';
-import axios from '../../api/axios';
+import axios, { resolveMediaUrl } from '../../api/axios';
 import { toast } from 'react-toastify';
-
-const BACKEND_URL = process.env.REACT_APP_API_URL?.replace('/api', '') || 'http://localhost:5000';
 
 const ServicesManagement = () => {
     const [services, setServices] = useState([]);
@@ -56,7 +54,7 @@ const ServicesManagement = () => {
     const handleEdit = (service) => {
         setCurrentService(service);
         setImageFile(null);
-        setImagePreview(service.image ? `${BACKEND_URL}${service.image}` : null);
+        setImagePreview(resolveMediaUrl(service.image, null));
         setIsEditing(true);
         setShowModal(true);
     };
@@ -165,7 +163,7 @@ const ServicesManagement = () => {
                                     <td>
                                         {service.image ? (
                                             <Image
-                                                src={`${BACKEND_URL}${service.image}`}
+                                                src={resolveMediaUrl(service.image)}
                                                 alt={service.name}
                                                 style={{ width: '60px', height: '45px', objectFit: 'cover', borderRadius: '8px' }}
                                             />

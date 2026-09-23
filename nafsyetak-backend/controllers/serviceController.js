@@ -1,37 +1,16 @@
 const Service = require('../models/Service');
 const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
+const { saveImage, deleteImageByUrl } = require('../utils/mediaStorage');
 
-// Configure multer for image uploads
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        const uploadPath = './uploads/services';
-        if (!fs.existsSync(uploadPath)) {
-            fs.mkdirSync(uploadPath, { recursive: true });
-        }
-        cb(null, uploadPath);
-    },
-    filename: (req, file, cb) => {
-        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-        // Normalize extension based on mimetype to avoid .jfif, .jpe, etc.
-        const mimeToExt = {
-            'image/jpeg': '.jpg',
-            'image/png': '.png',
-            'image/gif': '.gif',
-            'image/webp': '.webp',
-        };
-        const ext = mimeToExt[file.mimetype] || path.extname(file.originalname).toLowerCase() || '.jpg';
-        cb(null, `service-${uniqueSuffix}${ext}`);
-    }
-});
+// Keep uploads in memory so they can be persisted in MongoDB on serverless hosts.
+const storage = multer.memoryStorage();
 
 const fileFilter = (req, file, cb) => {
-    // Accept any image type by checking mimetype prefix
-    if (file.mimetype.startsWith('image/')) {
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    if (allowedTypes.includes(file.mimetype)) {
         cb(null, true);
     } else {
-        cb(new Error('Only image files are allowed'));
+        cb(new Error('Only JPG, PNG, GIF, and WebP images are allowed'));
     }
 };
 
@@ -93,6 +72,7 @@ exports.getServiceById = async (req, res, next) => {
 // @route   POST /api/services
 // @access  Private/Admin
 exports.createService = async (req, res, next) => {
+    let newImageUrl = '';
     try {
         const { name, description, duration, price, category, targetAudience } = req.body;
 
@@ -106,7 +86,8 @@ exports.createService = async (req, res, next) => {
         };
 
         if (req.file) {
-            serviceData.image = `/uploads/services/${req.file.filename}`;
+            newImageUrl = await saveImage(req.file, 'service');
+            serviceData.image = newImageUrl;
         }
 
         const service = await Service.create(serviceData);
@@ -117,6 +98,9 @@ exports.createService = async (req, res, next) => {
             service
         });
     } catch (error) {
+        if (newImageUrl) {
+            await deleteImageByUrl(newImageUrl).catch(() => {});
+        }
         next(error);
     }
 };
@@ -125,6 +109,7 @@ exports.createService = async (req, res, next) => {
 // @route   PATCH /api/services/:id
 // @access  Private/Admin
 exports.updateService = async (req, res, next) => {
+    let newImageUrl = '';
     try {
         const { name, description, duration, price, category, targetAudience, isActive } = req.body;
 
@@ -138,8 +123,14 @@ exports.updateService = async (req, res, next) => {
             isActive
         };
 
+        const currentService = await Service.findById(req.params.id);
+        if (!currentService) {
+            return res.status(404).json({ success: false, message: 'Service not found' });
+        }
+
         if (req.file) {
-            updateData.image = `/uploads/services/${req.file.filename}`;
+            newImageUrl = await saveImage(req.file, 'service');
+            updateData.image = newImageUrl;
         }
 
         const service = await Service.findByIdAndUpdate(
@@ -148,11 +139,8 @@ exports.updateService = async (req, res, next) => {
             { new: true, runValidators: true }
         );
 
-        if (!service) {
-            return res.status(404).json({
-                success: false,
-                message: 'Service not found'
-            });
+        if (newImageUrl && currentService.image !== newImageUrl) {
+            await deleteImageByUrl(currentService.image).catch(() => {});
         }
 
         res.json({
@@ -161,6 +149,9 @@ exports.updateService = async (req, res, next) => {
             service
         });
     } catch (error) {
+        if (newImageUrl) {
+            await deleteImageByUrl(newImageUrl).catch(() => {});
+        }
         next(error);
     }
 };
@@ -178,6 +169,8 @@ exports.deleteService = async (req, res, next) => {
                 message: 'Service not found'
             });
         }
+
+        await deleteImageByUrl(service.image).catch(() => {});
 
         res.json({
             success: true,

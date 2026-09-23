@@ -1,33 +1,17 @@
 const Article = require('../models/Article');
 const groqService = require('../services/groqService');
 const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
-
-// Configure multer for image uploads
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        const uploadPath = process.env.UPLOAD_PATH || './uploads/articles';
-        if (!fs.existsSync(uploadPath)) {
-            fs.mkdirSync(uploadPath, { recursive: true });
-        }
-        cb(null, uploadPath);
-    },
-    filename: (req, file, cb) => {
-        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-        cb(null, `article-${uniqueSuffix}${path.extname(file.originalname)}`);
-    }
-});
+const { saveImage, deleteImageByUrl } = require('../utils/mediaStorage');
 
 exports.upload = multer({
-    storage,
+    storage: multer.memoryStorage(),
     limits: { fileSize: 5242880 },
     fileFilter: (req, file, cb) => {
-        const allowedTypes = /jpeg|jpg|png|gif|webp/;
-        if (allowedTypes.test(path.extname(file.originalname).toLowerCase())) {
+        const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+        if (allowedTypes.includes(file.mimetype)) {
             cb(null, true);
         } else {
-            cb(new Error('Only image files are allowed'));
+            cb(new Error('Only JPG, PNG, GIF, and WebP images are allowed'));
         }
     }
 });
@@ -114,6 +98,7 @@ exports.getArticleBySlug = async (req, res, next) => {
 // @route   POST /api/articles
 // @access  Private/Admin
 exports.createArticle = async (req, res, next) => {
+    let newImageUrl = '';
     try {
         const { title, content, excerpt, tags, category, published, slug } = req.body;
 
@@ -129,7 +114,8 @@ exports.createArticle = async (req, res, next) => {
         };
 
         if (req.file) {
-            articleData.featuredImage = `/uploads/articles/${req.file.filename}`;
+            newImageUrl = await saveImage(req.file, 'article');
+            articleData.featuredImage = newImageUrl;
         }
 
         const article = await Article.create(articleData);
@@ -140,6 +126,9 @@ exports.createArticle = async (req, res, next) => {
             article
         });
     } catch (error) {
+        if (newImageUrl) {
+            await deleteImageByUrl(newImageUrl).catch(() => {});
+        }
         next(error);
     }
 };
@@ -148,6 +137,7 @@ exports.createArticle = async (req, res, next) => {
 // @route   PATCH /api/articles/:id
 // @access  Private/Admin
 exports.updateArticle = async (req, res, next) => {
+    let newImageUrl = '';
     try {
         const { title, content, excerpt, tags, category, published, slug } = req.body;
 
@@ -164,8 +154,14 @@ exports.updateArticle = async (req, res, next) => {
             updateData.slug = slug || generateSlug(title);
         }
 
+        const currentArticle = await Article.findById(req.params.id);
+        if (!currentArticle) {
+            return res.status(404).json({ success: false, message: 'Article not found' });
+        }
+
         if (req.file) {
-            updateData.featuredImage = `/uploads/articles/${req.file.filename}`;
+            newImageUrl = await saveImage(req.file, 'article');
+            updateData.featuredImage = newImageUrl;
         }
 
         const article = await Article.findByIdAndUpdate(
@@ -174,11 +170,8 @@ exports.updateArticle = async (req, res, next) => {
             { new: true, runValidators: true }
         );
 
-        if (!article) {
-            return res.status(404).json({
-                success: false,
-                message: 'Article not found'
-            });
+        if (newImageUrl && currentArticle.featuredImage !== newImageUrl) {
+            await deleteImageByUrl(currentArticle.featuredImage).catch(() => {});
         }
 
         res.json({
@@ -187,6 +180,9 @@ exports.updateArticle = async (req, res, next) => {
             article
         });
     } catch (error) {
+        if (newImageUrl) {
+            await deleteImageByUrl(newImageUrl).catch(() => {});
+        }
         next(error);
     }
 };
@@ -204,6 +200,8 @@ exports.deleteArticle = async (req, res, next) => {
                 message: 'Article not found'
             });
         }
+
+        await deleteImageByUrl(article.featuredImage).catch(() => {});
 
         res.json({
             success: true,

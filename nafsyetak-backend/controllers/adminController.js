@@ -5,6 +5,7 @@ const Service = require('../models/Service');
 const ContactMessage = require('../models/ContactMessage');
 const AIQuestion = require('../models/AIQuestion');
 const ClinicSettings = require('../models/ClinicSettings');
+const { saveImage, deleteImageByUrl } = require('../utils/mediaStorage');
 
 // @desc    Get dashboard statistics (Admin)
 // @route   GET /api/admin/dashboard
@@ -167,38 +168,42 @@ exports.createAdmin = async (req, res, next) => {
 // @route   POST /api/admin/upload-doctor-photo
 // @access  Private/Admin
 exports.uploadDoctorPhoto = async (req, res, next) => {
+    let newImageUrl = '';
     try {
         if (!req.files || !req.files.image) {
             return res.status(400).json({ success: false, message: 'Please upload a photo' });
         }
 
         const file = req.files.image;
-        const uploadPath = `/uploads/doctor/${Date.now()}_${file.name}`;
-
-        // Ensure directory exists
-        const fs = require('fs');
-        const path = require('path');
-        const dir = path.join(__dirname, '..', 'uploads', 'doctor');
-        if (!fs.existsSync(dir)) {
-            fs.mkdirSync(dir, { recursive: true });
+        const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+        if (!allowedTypes.includes(file.mimetype)) {
+            return res.status(400).json({ success: false, message: 'Only JPG, PNG, GIF, and WebP images are allowed' });
+        }
+        const maxFileSize = parseInt(process.env.MAX_FILE_SIZE) || 5242880;
+        if (file.size > maxFileSize) {
+            return res.status(400).json({ success: false, message: 'Image is too large' });
         }
 
-        file.mv(path.join(__dirname, '..', uploadPath), async (err) => {
-            if (err) {
-                console.error(err);
-                return res.status(500).send(err);
-            }
+        newImageUrl = await saveImage({
+            buffer: file.data,
+            mimetype: file.mimetype,
+            originalname: file.name
+        }, 'doctor');
 
-            const settings = await ClinicSettings.getSettings();
-            settings.doctorImage = uploadPath;
-            await settings.save();
+        const settings = await ClinicSettings.getSettings();
+        const previousImageUrl = settings.doctorImage;
+        settings.doctorImage = newImageUrl;
+        await settings.save();
+        await deleteImageByUrl(previousImageUrl).catch(() => {});
 
-            res.json({
-                success: true,
-                imageUrl: uploadPath
-            });
+        return res.json({
+            success: true,
+            imageUrl: newImageUrl
         });
     } catch (error) {
+        if (newImageUrl) {
+            await deleteImageByUrl(newImageUrl).catch(() => {});
+        }
         next(error);
     }
 };

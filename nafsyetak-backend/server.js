@@ -19,6 +19,7 @@ const contactRoutes = require('./routes/contact');
 const aiRoutes = require('./routes/ai');
 const adminRoutes = require('./routes/admin');
 const clinicRoutes = require('./routes/clinic');
+const mediaRoutes = require('./routes/media');
 
 // Initialize Express app
 const app = express();
@@ -86,6 +87,9 @@ app.use(async (req, res, next) => {
 
 // Serve static files (uploads)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// Public media is cached by browsers and must not consume the API rate-limit budget.
+app.use('/api/media', mediaRoutes);
 
 // Apply rate limiting to all API routes
 app.use('/api', apiLimiter);
