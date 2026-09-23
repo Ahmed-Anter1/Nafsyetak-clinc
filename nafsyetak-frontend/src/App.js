@@ -8,6 +8,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
+import SeoManager from './components/SeoManager';
 
 // Public Pages
 import Home from './pages/Home';
@@ -34,6 +35,7 @@ function App() {
     return (
         <AuthProvider>
             <Router>
+                <SeoManager />
                 <div className="d-flex flex-column min-vh-100">
                     <Navbar />
                     <main className="flex-grow-1">
