@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /profile
+Disallow: /book
 
-Sitemap: https://dashing-sunburst-485cea.netlify.app/sitemap.xml
+Sitemap: https://nafsyetak-clinic.vercel.app/sitemap.xml
