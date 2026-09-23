@@ -86,6 +86,12 @@ const Login = () => {
                                         />
                                     </Form.Group>
 
+                                    <div className="text-end mb-3">
+                                        <Link to="/forgot-password" className="text-decoration-none">
+                                            {t('login.forgot_password')}
+                                        </Link>
+                                    </div>
+
                                     <Button
                                         type="submit"
                                         variant="primary"

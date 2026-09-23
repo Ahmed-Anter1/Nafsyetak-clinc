@@ -23,6 +23,18 @@ exports.authLimiter = rateLimit({
     skipSuccessfulRequests: true
 });
 
+// Password recovery limiter. Keep responses generic to avoid account discovery.
+exports.passwordResetLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000,
+    max: 5,
+    message: {
+        success: false,
+        message: 'Too many password recovery attempts. Please try again later.'
+    },
+    standardHeaders: true,
+    legacyHeaders: false
+});
+
 // AI endpoints rate limiter (more restrictive)
 exports.aiLimiter = rateLimit({
     windowMs: 60 * 60 * 1000, // 1 hour

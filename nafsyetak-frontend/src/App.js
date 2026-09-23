@@ -13,6 +13,8 @@ import AdminRoute from './components/AdminRoute';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 import { Services, ServiceDetail, About, Contact, Blog, BlogArticle, FAQ, Booking, Profile } from './pages/PlaceholderPages';
 
 // Admin Pages
@@ -40,6 +42,8 @@ function App() {
                             <Route path="/" element={<Home />} />
                             <Route path="/login" element={<Login />} />
                             <Route path="/signup" element={<Signup />} />
+                            <Route path="/forgot-password" element={<ForgotPassword />} />
+                            <Route path="/reset-password/:token" element={<ResetPassword />} />
                             <Route path="/services" element={<Services />} />
                             <Route path="/services/:id" element={<ServiceDetail />} />
                             <Route path="/about" element={<About />} />

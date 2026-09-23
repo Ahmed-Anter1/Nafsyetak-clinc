@@ -72,6 +72,15 @@ Backend REST API for Nafsyetak Mental Health Clinic built with Node.js, Express,
 
    # Frontend
    FRONTEND_URL=http://localhost:3000
+   PASSWORD_RESET_FRONTEND_URL=http://localhost:3000
+
+   # Password recovery email (Gmail requires an App Password)
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=465
+   SMTP_SECURE=true
+   SMTP_USER=your-email@gmail.com
+   SMTP_PASS=your-google-app-password
+   RESET_FROM_EMAIL=your-email@gmail.com
    ```
 
 5. **Start MongoDB** (if not running):
@@ -95,6 +104,8 @@ The API will be available at `http://localhost:5000`
 ### Authentication
 - `POST /api/auth/signup` - Register new user
 - `POST /api/auth/login` - Login user
+- `POST /api/auth/forgot-password` - Email a single-use password reset link
+- `PATCH /api/auth/reset-password/:token` - Reset a forgotten password
 - `GET /api/auth/me` - Get current user (Protected)
 - `PATCH /api/auth/profile` - Update profile (Protected)
 - `PATCH /api/auth/password` - Change password (Protected)
