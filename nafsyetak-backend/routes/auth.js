@@ -3,13 +3,17 @@ const router = express.Router();
 const authController = require('../controllers/authController');
 const { protect } = require('../middleware/auth');
 const { validate } = require('../middleware/validate');
-const { authLimiter, passwordResetLimiter } = require('../middleware/rateLimiter');
+const {
+    authLimiter,
+    forgotPasswordLimiter,
+    resetPasswordLimiter
+} = require('../middleware/rateLimiter');
 
 // Public routes
 router.post('/signup', authLimiter, authController.signupValidation, validate, authController.signup);
 router.post('/login', authLimiter, authController.loginValidation, validate, authController.login);
-router.post('/forgot-password', passwordResetLimiter, authController.forgotPasswordValidation, validate, authController.forgotPassword);
-router.patch('/reset-password/:token', passwordResetLimiter, authController.resetPasswordValidation, validate, authController.resetPassword);
+router.post('/forgot-password', forgotPasswordLimiter, authController.forgotPasswordValidation, validate, authController.forgotPassword);
+router.patch('/reset-password/:token', resetPasswordLimiter, authController.resetPasswordValidation, validate, authController.resetPassword);
 
 // Protected routes
 router.get('/me', protect, authController.getMe);
